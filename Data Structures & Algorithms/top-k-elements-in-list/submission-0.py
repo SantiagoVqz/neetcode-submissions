@@ -1,19 +1,18 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
         count = {}
-
         for num in nums:
-            count[num] = count.get(num, 0) + 1
+            count[num] = 1 + count.get(num, 0)
         
-        # {1: 1 , 2: 2, 3: 3}
-
-        arr = []
+        heap = []
         for num in count.keys():
-            heapq.heappush(arr, (count[num], num))
-            if len(arr) > k:
-                heapq.heappop(arr)
+            heapq.heappush(heap, (count[num], num))
+            if len(heap) > k:
+                heapq.heappop(heap)
         
         res = []
         for i in range(k):
-            res.append(heapq.heappop(arr)[1])
+            res.append(heapq.heappop(heap)[1])
+        
         return res
+        
