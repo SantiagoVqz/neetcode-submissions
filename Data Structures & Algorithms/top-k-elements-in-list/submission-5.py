@@ -4,13 +4,14 @@ class Solution:
         for num in nums:
             count[num] = count.get(num, 0) + 1
         
-        arr = []
-        for num, cnt in count.items():
-            arr.append([cnt, num])
-        arr.sort()
+        freq = [[] for i in range(len(nums) + 1)]
 
-        res = []
-        for i in range(k):
-            res.append(arr.pop()[1])
+        for num, cnt in count.items():
+            freq[cnt].append(num)
         
-        return res
+        res = []
+        for i in range(len(freq) - 1, 0, -1):
+            for num in freq[i]:
+                res.append(num)
+                if len(res) == k:
+                    return res
